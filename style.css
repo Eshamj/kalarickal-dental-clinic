@@ -999,3 +999,16 @@ img.loaded { opacity: 1; }
 }
 .nav-call:hover { background: var(--g200); transform: translateY(-1px); }
 @media (max-width: 960px) { .nav-call { display: none; } }
+
+/* Subtle hero image drift */
+.hero-img {
+  transform: scale(1.02);
+  animation: heroImageDrift 24s ease-in-out infinite alternate;
+}
+@keyframes heroImageDrift {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to   { transform: scale(1.07) translate3d(-0.5%, -0.5%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-img { animation: none; transform: none; }
+}
